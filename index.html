@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>林濬鴻 | 個人互動式自我介紹</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts (Inter & Noto Sans TC) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- 載入 Font Awesome 圖示 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: 'rgb(var(--accent-rgb) / <alpha-value>)',
+              soft: 'rgb(var(--accent-soft-rgb) / <alpha-value>)',
+            },
+            accent2: {
+              DEFAULT: 'rgb(var(--accent2-rgb) / <alpha-value>)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 動態主題色變數：預設為正式模式（科技藍 + 青綠） */
+    :root {
+      --accent-rgb: 14 165 233;      /* sky-500 */
+      --accent-soft-rgb: 224 242 254;/* sky-100 */
+      --accent2-rgb: 20 184 166;     /* teal-500 */
+    }
+
+    /* 輕鬆模式（溫暖珊瑚橘 + 琥珀金） */
+    body.mode-casual {
+      --accent-rgb: 249 115 22;      /* orange-500 */
+      --accent-soft-rgb: 255 237 213;/* orange-100 */
+      --accent2-rgb: 234 179 8;      /* yellow-500 */
+    }
+
+    .dark body.mode-casual {
+      --accent-soft-rgb: 124 45 18;  /* orange-900 */
+    }
+
+    .dark {
+      --accent-soft-rgb: 12 74 110;  /* sky-900 */
+    }
+
+    /* 平滑轉場效果 */
+    .theme-transition {
+      transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease;
+    }
+
+    /* 玻璃擬態卡片 */
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* 淡入動畫 */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 進度條動畫 */
+    .bar-fill {
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 theme-transition antialiased overflow-x-hidden selection:bg-accent/20 selection:text-accent">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 glass-card theme-transition">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- 品牌 / 姓名 -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-accent2 text-white flex items-center justify-center font-bold shadow-md shadow-accent/20 theme-transition group-hover:scale-105">
+          林
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base tracking-tight">林濬鴻</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">CSUT MIS · Kaohsiung</div>
+        </div>
+      </a>
+
+      <!-- 桌機導覽連結 -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-accent transition-colors">自我介紹</a>
+        <a href="#projects" class="hover:text-accent transition-colors">專案作品集</a>
+        <a href="#skills" class="hover:text-accent transition-colors">技術與認證</a>
+        <a href="#lifestyle" class="hover:text-accent transition-colors">生活與興趣</a>
+      </nav>
+
+      <!-- 右側工具按鈕 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 手機版導覽選單按鈕 -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="開啟導覽選單" aria-expanded="false" class="md:hidden w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-accent/50 flex items-center justify-center shadow-sm theme-transition">
+          <i id="mobileMenuIcon" class="fa-solid fa-bars text-base"></i>
+        </button>
+
+        <!-- 快速切換模式膠囊（桌機） -->
+        <button id="navModeBtn" onclick="toggleMode()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-accent/30 bg-accent-soft/50 text-accent hover:bg-accent hover:text-white theme-transition">
+          <i id="navModeIcon" class="fa-solid fa-briefcase"></i>
+          <span id="navModeLabel">正式模式</span>
+        </button>
+
+        <!-- 深淺色模式切換 -->
+        <button id="themeToggle" onclick="toggleDarkMode()" aria-label="切換深淺色模式" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-amber-400 hover:border-accent/50 flex items-center justify-center shadow-sm theme-transition">
+          <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版導覽列 -->
+    <nav id="mobileNav" class="hidden md:hidden border-t border-slate-200/70 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 theme-transition">
+      <div class="max-w-6xl mx-auto px-4 py-3 grid grid-cols-2 gap-2 text-sm font-medium">
+        <a href="#about" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-accent-soft/70 hover:text-accent transition-colors">自我介紹</a>
+        <a href="#projects" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-accent-soft/70 hover:text-accent transition-colors">專案作品集</a>
+        <a href="#skills" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-accent-soft/70 hover:text-accent transition-colors">技術與認證</a>
+        <a href="#lifestyle" onclick="closeMobileMenu()" class="rounded-xl px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-accent-soft/70 hover:text-accent transition-colors">生活與興趣</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+
+    <!-- Hero 區塊 -->
+    <section id="hero" class="relative pt-12 pb-10 sm:pt-20 sm:pb-16">
+      <!-- 背景光暈裝飾 -->
+      <div class="pointer-events-none absolute -top-10 -left-10 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-accent/15 blur-3xl theme-transition"></div>
+      <div class="pointer-events-none absolute top-10 right-0 w-56 h-56 sm:w-80 sm:h-80 rounded-full bg-accent2/15 blur-3xl theme-transition"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
+        <!-- 左側文字與模式切換 -->
+        <div class="flex-1 text-center lg:text-left">
+          <!-- 狀態標籤 -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-accent-soft/80 text-accent border border-accent/20 mb-5 theme-transition">
+            <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+            <span id="heroBadgeText">正修科技大學資訊管理系二技 · 高雄</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-4">
+            嗨，我是<span class="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">林濬鴻</span>
+          </h1>
+
+          <p id="heroSubtitle" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            專注於結合 <strong class="text-slate-900 dark:text-white font-semibold">生成式 AI、自動化開發</strong> 與 <strong class="text-slate-900 dark:text-white font-semibold">互動式網頁應用</strong>，打造能真正解決日常需求的智慧工具。
+          </p>
+
+          <!-- 醒目的情境模式切換開關 -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/80 dark:bg-slate-800/90 border border-slate-300/60 dark:border-slate-700/60 shadow-inner theme-transition">
+              <button id="btnFormal" onclick="setMode('formal')" class="px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-sm">
+                <i class="fa-solid fa-briefcase"></i>
+                正式模式
+              </button>
+              <button id="btnCasual" onclick="setMode('casual')" class="px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                <i class="fa-solid fa-mug-hot"></i>
+                輕鬆模式
+              </button>
+            </div>
+
+            <a href="#projects" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-accent to-accent2 text-white font-semibold text-sm shadow-lg shadow-accent/25 hover:opacity-95 hover:-translate-y-0.5 theme-transition flex items-center gap-2">
+              瀏覽專案作品集
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- 右側個人形象卡片 -->
+        <div class="w-full max-w-sm">
+          <div class="relative rounded-3xl p-6 bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 shadow-xl glass-card theme-transition">
+            <div class="flex items-center gap-4 mb-5">
+              <!-- 頭像替代（SVG/文字） -->
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent to-accent2 flex items-center justify-center text-white text-2xl font-black shadow-md shrink-0 theme-transition">
+                JH
+              </div>
+              <div>
+                <h2 class="text-xl font-bold">林濬鴻</h2>
+                <p id="cardRole" class="text-xs font-medium text-accent mt-0.5">AI 應用與自動化開發者</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
+                  <i class="fa-solid fa-location-dot text-accent/80"></i> 台灣 · 高雄市
+                </p>
+              </div>
+            </div>
+
+            <!-- 數據重點 -->
+            <div class="grid grid-cols-3 gap-2.5 text-center mb-5">
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/50">
+                <div class="text-lg font-black text-accent">6+</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">實戰專案</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/50">
+                <div class="text-lg font-black text-accent">CCST</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">網路認證</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/50">
+                <div id="stat3Value" class="text-lg font-black text-accent">GAS</div>
+                <div id="stat3Label" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">自動化專長</div>
+              </div>
+            </div>
+
+            <!-- 動態標籤 -->
+            <div id="heroTags" class="flex flex-wrap gap-1.5">
+              <!-- 由 JS 動態渲染 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 自我介紹區塊 -->
+    <section id="about" class="py-10 sm:py-14">
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm theme-transition relative overflow-hidden">
+        <!-- 頂部飾條 -->
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent to-accent2 theme-transition"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1" id="aboutEyebrow">FORMAL INTRODUCTION</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" id="aboutTitle">自我介紹｜面試 / 專題發表</h2>
+          </div>
+
+          <!-- 一鍵複製講稿按鈕 -->
+          <button onclick="copyScript()" id="copyBtn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accent-soft/80 text-accent hover:bg-accent hover:text-white border border-accent/20 text-sm font-semibold theme-transition shrink-0">
+            <i class="fa-regular fa-copy"></i>
+            <span>一鍵複製自我介紹講稿</span>
+          </button>
+        </div>
+
+        <!-- 講稿內容容器 -->
+        <div id="scriptContainer" class="space-y-4 text-slate-700 dark:text-slate-300 leading-relaxed text-[15px] sm:text-base animate-fade-slide">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <!-- 輕鬆模式專屬亮點標籤列 -->
+        <div id="casualHighlightBar" class="hidden mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2.5">
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-300 border border-orange-200/60 dark:border-orange-800/60">🏋️ 健身重訓 & 算營養素</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60">🎵 K-POP 音樂愛好者</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 border border-rose-200/60 dark:border-rose-800/60">✈️ 熱愛出國旅遊探索</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">🤖 AI 工具控 & LINE Bot</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互動式專案作品集 -->
+    <section id="projects" class="py-10 sm:py-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">PORTFOLIO</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">互動式專案作品集</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">點擊任意卡片可展開查看詳細技術棧與專案亮點</p>
+        </div>
+
+        <!-- 分類篩選按鈕 -->
+        <div id="filterBar" class="flex flex-wrap gap-2">
+          <!-- 由 JS 渲染 -->
+        </div>
+      </div>
+
+      <!-- 專案卡片網格 -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- 技術能力與認證展示 -->
+    <section id="skills" class="py-10 sm:py-14">
+      <div class="mb-8">
+        <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">SKILLS & CERTIFICATIONS</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">技術能力與專業認證</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- 左側：技術標籤與能力（佔 2 欄） -->
+        <div class="lg:col-span-2 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm theme-transition">
+          <h3 class="text-lg font-bold mb-5 flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-accent"></i> 核心技術與工具棧
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- 技能項目 -->
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-sm">Google Apps Script</span>
+                <span class="text-xs font-semibold text-accent">主力開發</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">自動化流程、Webhook 串接、Web App 部署</p>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 mt-3 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-accent to-accent2 bar-fill" style="width: 92%"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-sm">Google Sheets / Drive</span>
+                <span class="text-xs font-semibold text-accent">資料整合</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">輕量級資料庫設計、多媒體雲端自動歸檔</p>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 mt-3 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-accent to-accent2 bar-fill" style="width: 90%"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-sm">Gemini API</span>
+                <span class="text-xs font-semibold text-accent">生成式 AI</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Prompt 設計、智慧對話、動態菜單與飲食生成</p>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 mt-3 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-accent to-accent2 bar-fill" style="width: 88%"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-sm">HTML / CSS / JS</span>
+                <span class="text-xs font-semibold text-accent">前端互動</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">單頁響應式設計、Tailwind CSS、互動 UI</p>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 mt-3 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-accent to-accent2 bar-fill" style="width: 85%"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-sm">Linux 系統管理</span>
+                <span class="text-xs font-semibold text-accent">基礎維運</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">指令操作、權限管理與環境建置</p>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 mt-3 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-accent to-accent2 bar-fill" style="width: 72%"></div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-sm">機器學習基礎 & SEO</span>
+                <span class="text-xs font-semibold text-accent">跨域學習</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">ML 概念與數位行銷 / SEO 實務應用</p>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 mt-3 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-accent to-accent2 bar-fill" style="width: 70%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：專業認證區塊 -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm theme-transition flex flex-col">
+          <h3 class="text-lg font-bold mb-5 flex items-center gap-2">
+            <i class="fa-solid fa-certificate text-accent"></i> 網路認證進度
+          </h3>
+
+          <div class="space-y-4 flex-1">
+            <!-- Cisco CCST Networking -->
+            <div class="p-5 rounded-2xl border-2 border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500 text-white">已取得</span>
+                <i class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>
+              </div>
+              <h4 class="font-bold text-base">Cisco CCST Networking</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Cisco Certified Support Technician，驗證網路基礎架構、IP 定址與排錯能力。</p>
+            </div>
+
+            <!-- CCNA -->
+            <div class="p-5 rounded-2xl border border-accent/30 bg-accent-soft/30 dark:bg-slate-800/60">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-accent text-white">進修中</span>
+                <i class="fa-solid fa-spinner fa-spin-pulse text-accent text-lg"></i>
+              </div>
+              <h4 class="font-bold text-base">CCNA Introduction to Networks</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">持續深化路由與交換、網路協定與企業級網路管理實務。</p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-accent"></i>
+            結合軟體開發與網路底層知識的跨領域視角
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 生活與興趣小卡 -->
+    <section id="lifestyle" class="py-10 sm:py-14 theme-transition">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">BEYOND CODE</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">生活與興趣小卡</h2>
+        </div>
+        <span id="lifestyleBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 theme-transition">
+          <i class="fa-solid fa-sparkles text-accent"></i> 切換到「輕鬆模式」解鎖更活潑的配色
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- 卡片 1：健身重訓與營養素追蹤 -->
+        <div class="lifestyle-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 theme-transition">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 dark:bg-orange-950/60 text-orange-500 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-dumbbell"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">健身重訓與營養素追蹤</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
+            把寫程式的紀律帶進健身房，習慣追蹤每日飲食與巨量營養素攝取，這也是我開發智慧健身專題的靈感來源。
+          </p>
+
+          <!-- 日常目標視覺化條 -->
+          <div class="space-y-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-100 dark:border-slate-700/50">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>碳水化合物 (Carbs)</span>
+                <span class="text-orange-500">300g / 日</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-orange-400 to-amber-400" style="width: 82%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>蛋白質 (Protein)</span>
+                <span class="text-teal-500">160g / 日</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-teal-400 to-emerald-400" style="width: 90%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片 2：K-POP 音樂與應援文化 -->
+        <div class="lifestyle-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 theme-transition flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-pink-100 dark:bg-pink-950/60 text-pink-500 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-music"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">K-POP 音樂與應援文化</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+            寫程式、重訓或通勤時的必備背景音樂！喜歡關注韓團舞台編舞、專輯視覺設計，以及熱鬧充滿感染力的應援文化。
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-pink-50 dark:bg-pink-950/40 text-pink-600 dark:text-pink-300 border border-pink-200/60 dark:border-pink-800/50"># 舞台表演</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/50"># 應援文化</span>
+          </div>
+        </div>
+
+        <!-- 卡片 3：旅遊與探索 -->
+        <div class="lifestyle-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 theme-transition flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-sky-950/60 text-sky-500 flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-plane-departure"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-2">旅遊與探索</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1">
+            喜歡親自規劃出國行程、探索不同城市的街景與美食，透過旅行跳脫日常框架，為下一個專案累積靈感與能量。
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/50"># 自由行規劃</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/50"># 城市探索</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-950/60 py-8 theme-transition">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div>© 2026 <strong class="text-slate-700 dark:text-slate-200">林濬鴻</strong> · 正修科技大學資訊管理系二技</div>
+      <div class="flex items-center gap-4">
+        <a href="#about" class="hover:text-accent transition-colors">自我介紹</a>
+        <a href="#projects" class="hover:text-accent transition-colors">作品集</a>
+        <a href="#skills" class="hover:text-accent transition-colors">技術認證</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 專案詳情彈窗 (Modal) -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+    <div class="relative w-full max-w-xl rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-fade-slide">
+      <!-- 頂部漸層條 -->
+      <div class="h-2 bg-gradient-to-r from-accent to-accent2"></div>
+
+      <div class="p-6 sm:p-8">
+        <!-- 關閉按鈕 -->
+        <button onclick="closeModal()" aria-label="關閉視窗" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div id="modalCategory" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-accent-soft text-accent mb-3"></div>
+        <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold pr-8 leading-snug mb-3"></h3>
+        <p id="modalDesc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5"></p>
+
+        <div class="mb-5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">專案亮點</h4>
+          <ul id="modalHighlights" class="space-y-2 text-sm text-slate-700 dark:text-slate-200"></ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">使用技術棧</h4>
+          <div id="modalTech" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="modalLinks" class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示訊息 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold shadow-xl flex items-center gap-2">
+      <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+      <span id="toastMsg">已複製自我介紹講稿！</span>
+    </div>
+  </div>
+
+  <script>
+    /* ================================
+       狀態與資料定義
+    ================================ */
+    let currentMode = 'formal'; // 'formal' | 'casual'
+    let currentFilter = '全部';
+
+    const contentData = {
+      formal: {
+        badge: '正修科技大學資訊管理系二技 · 高雄',
+        subtitle: '專注於結合 <strong class="text-slate-900 dark:text-white font-semibold">生成式 AI、自動化開發</strong> 與 <strong class="text-slate-900 dark:text-white font-semibold">互動式網頁應用</strong>，打造能真正解決日常需求的智慧工具。',
+        role: 'AI 應用與自動化開發者',
+        stat3Value: 'GAS',
+        stat3Label: '自動化專長',
+        heroTags: ['Google Apps Script', 'Gemini API', 'Cisco CCST', '互動式網頁'],
+        eyebrow: 'FORMAL INTRODUCTION',
+        title: '自我介紹｜面試 / 專題發表',
+        navLabel: '正式模式',
+        navIcon: 'fa-solid fa-briefcase',
+        paragraphs: [
+          '大家好，我是<strong>林濬鴻</strong>，目前就讀於<strong>正修科技大學資訊管理系二技</strong>，居住於高雄。',
+          '在技術與實作方面，我專注於將 AI 工具與日常應用結合，擅長運用 <strong>Google Apps Script、Google Sheets、Google Drive 與 Gemini API</strong> 開發自動化工具與互動式網頁應用，包含飲料團購系統、個人化待辦儀表板、線上測驗系統，以及具多媒體歸檔與 AI 功能的 LINE Bot。在學術專題上，我也設計了《基於生成式 AI 之個人化智慧健身菜單與動態飲食生成系統》，結合自身對健身與數據追蹤的興趣來解決實際需求。',
+          '除了應用開發，我也具備網路與系統基礎，已取得 <strong>Cisco CCST Networking</strong> 認證，並持續進修 CCNA 網路課程、Linux 系統管理與機器學習相關知識。我習慣以解決問題為導向去學習新技術，期待未來能將這些跨領域的實作能力發揮在更多專案與團隊合作中。謝謝大家！'
+        ],
+        copyText: `大家好，我是林濬鴻，目前就讀於正修科技大學資訊管理系二技，居住於高雄。\n\n在技術與實作方面，我專注於將 AI 工具與日常應用結合，擅長運用 Google Apps Script、Google Sheets、Google Drive 與 Gemini API 開發自動化工具與互動式網頁應用，包含飲料團購系統、個人化待辦儀表板、線上測驗系統，以及具多媒體歸檔與 AI 功能的 LINE Bot。在學術專題上，我也設計了《基於生成式 AI 之個人化智慧健身菜單與動態飲食生成系統》，結合自身對健身與數據追蹤的興趣來解決實際需求。\n\n除了應用開發，我也具備網路與系統基礎，已取得 Cisco CCST Networking 認證，並持續進修 CCNA 網路課程、Linux 系統管理與機器學習相關知識。我習慣以解決問題為導向去學習新技術，期待未來能將這些跨領域的實作能力發揮在更多專案與團隊合作中。謝謝大家！`
+      },
+      casual: {
+        badge: '哈囉！目前在高雄讀資管的健身 AI 玩家',
+        subtitle: '白天玩 <strong class="text-slate-900 dark:text-white font-semibold">AI 跟 LINE Bot</strong>，晚上在健身房重訓算營養素，喜歡把生活上的麻煩事變成酷酷的小工具！',
+        role: '科技 × 健身 × 旅遊探索者',
+        stat3Value: '160g',
+        stat3Label: '每日蛋白目標',
+        heroTags: ['健身重訓', 'K-POP', '出國旅遊', 'LINE Bot 開發'],
+        eyebrow: 'CASUAL INTRODUCTION',
+        title: '自我介紹｜社交 / 破冰',
+        navLabel: '輕鬆模式',
+        navIcon: 'fa-solid fa-mug-hot',
+        paragraphs: [
+          '哈囉大家好！我是<strong>林濬鴻</strong>，現在在<strong>正修科大讀資管</strong>，平常都在高雄活動。',
+          '我對寫網頁、玩 AI 跟開發各種方便生活的 LINE Bot 蠻有興趣的，像是把 Gemini API 接進聊天機器人，或是做一個結合健身跟飲食紀錄的小系統。',
+          '沒在寫程式或趕報告的時候，我大部分時間都泡在<strong>健身房重訓、算營養素</strong>（碳水 300g、蛋白質 160g 是日常！），也喜歡聽 <strong>K-POP</strong> 和安排<strong>出國旅遊</strong>。很高興認識大家，有健身、3C 或 AI 相關的話題都歡迎找我聊！'
+        ],
+        copyText: `哈囉大家好！我是林濬鴻，現在在正修科大讀資管，平常都在高雄活動。\n\n我對寫網頁、玩 AI 跟開發各種方便生活的 LINE Bot 蠻有興趣的，像是把 Gemini API 接進聊天機器人，或是做一個結合健身跟飲食紀錄的小系統。沒在寫程式或趕報告的時候，我大部分時間都泡在健身房重訓、算營養素，也喜歡聽 K-POP 和安排出國旅遊。很高興認識大家，有健身、3C 或 AI 相關的話題都歡迎找我聊！`
+      }
+    };
+
+    const categories = ['全部', 'AI 與自動化', '網頁應用', '學術專題'];
+
+    const projects = [
+      {
+        id: 'thesis',
+        title: '《基於生成式 AI 之個人化智慧健身菜單與動態飲食生成系統》',
+        category: '學術專題',
+        icon: 'fa-solid fa-brain',
+        color: 'from-sky-500 to-teal-500',
+        summary: '結合個人對健身與數據追蹤的興趣，運用生成式 AI 動態規劃訓練菜單與每日飲食建議。',
+        highlights: [
+          '依據使用者體態目標與偏好，自動生成個人化重訓課表。',
+          '動態計算每日巨量營養素需求（如碳水與蛋白質）並提供飲食調整建議。',
+          '將學術理論與日常實際需求結合，打造具互動性的智慧健康助手。'
+        ],
+        tech: ['生成式 AI', 'Gemini API', '營養數據追蹤', '系統設計']
+        , github: '', demo: ''
+      },
+      {
+        id: 'ai-linebot',
+        title: 'AI 智慧 LINE Bot',
+        category: 'AI 與自動化',
+        icon: 'fa-solid fa-robot',
+        color: 'from-indigo-500 to-sky-500',
+        summary: '結合 Google Apps Script 與 Gemini API 打造的智慧聊天機器人，隨時隨地提供 AI 對話與輔助。',
+        highlights: [
+          '透過 LINE Messaging API 與 Webhook 無縫串接 Google Apps Script 後端。',
+          '整合 Gemini API 實現自然語言理解、問題解答與自動化回應。',
+          '免自架伺服器即可穩定運行，具備高擴充性與低維護成本優勢。'
+        ],
+        tech: ['Google Apps Script', 'Gemini API', 'LINE Messaging API', 'Webhook']
+        , github: '', demo: ''
+      },
+      {
+        id: 'media-linebot',
+        title: '多媒體歸檔 LINE Bot',
+        category: 'AI 與自動化',
+        icon: 'fa-solid fa-folder-open',
+        color: 'from-teal-500 to-emerald-500',
+        summary: '整合 Google Sheets 與 Google Drive，將聊天室中的圖片與檔案自動分類歸檔並建立索引。',
+        highlights: [
+          '自動偵測並抓取 LINE 群組或個人上傳的多媒體檔案。',
+          '依日期或類別存入對應的 Google Drive 資料夾，避免檔案過期遺失。',
+          '同步將檔案名稱、連結與上傳時間寫入 Google Sheets 方便檢索。'
+        ],
+        tech: ['Google Apps Script', 'Google Drive', 'Google Sheets', 'LINE Bot']
+        , github: '', demo: ''
+      },
+      {
+        id: 'drink-order',
+        title: '飲料團購系統',
+        category: '網頁應用',
+        icon: 'fa-solid fa-mug-saucer',
+        color: 'from-amber-500 to-orange-500',
+        summary: '單頁響應式 HTML 搭配 Google Apps Script 後端，讓團隊或同學點飲料、統計金額一氣呵成。',
+        highlights: [
+          '手機與電腦皆適用的 RWD 響應式介面，方便快速選購甜度冰塊與加料。',
+          '訂單即時寫入雲端試算表，自動統計總杯數與各品項數量。',
+          '減少人工抄寫錯誤，大幅提升團購發起人的整單效率。'
+        ],
+        tech: ['HTML / CSS / JS', 'Google Apps Script', 'Google Sheets', 'RWD']
+        , github: '', demo: ''
+      },
+      {
+        id: 'todo-dashboard',
+        title: '個人化待辦儀表板',
+        category: '網頁應用',
+        icon: 'fa-solid fa-list-check',
+        color: 'from-blue-500 to-cyan-500',
+        summary: '與 Google Sheets 即時同步的個人任務管理儀表板，視覺化掌握每日進度與優先事項。',
+        highlights: [
+          '雙向同步 Google Sheets 資料，兼顧美觀的網頁操作與試算表彈性。',
+          '清晰的任務狀態分類與進度統計，協助高效安排學習與專題時間。',
+          '輕量快速、打開瀏覽器即可隨時更新待辦事項。'
+        ],
+        tech: ['HTML / CSS / JS', 'Google Sheets 同步', 'Google Apps Script']
+        , github: '', demo: ''
+      },
+      {
+        id: 'online-quiz',
+        title: '線上測驗與練習系統',
+        category: '網頁應用',
+        icon: 'fa-solid fa-graduation-cap',
+        color: 'from-violet-500 to-purple-500',
+        summary: '互動式線上題庫測驗與自主練習工具，支援即時作答回饋與成績統計。',
+        highlights: [
+          '提供流暢的單頁作答體驗，支援行動裝置隨時刷題練習。',
+          '即時判斷對錯並計算得分，強化學習與考證照的複習效率。',
+          '結構化題庫管理，方便後續擴充網路認證或課業相關題目。'
+        ],
+        tech: ['HTML / CSS / JS', '互動式 UI', 'RWD']
+        , github: '', demo: ''
+      }
+    ];
+
+    /* ================================
+       核心互動邏輯
+    ================================ */
+    function setMode(mode) {
+      currentMode = mode;
+      const body = document.body;
+      const data = contentData[mode];
+
+      // 切換 body class 以改變 CSS 變數配色
+      if (mode === 'casual') {
+        body.classList.add('mode-casual');
+      } else {
+        body.classList.remove('mode-casual');
+      }
+
+      // 更新 Hero 按鈕樣式
+      const btnFormal = document.getElementById('btnFormal');
+      const btnCasual = document.getElementById('btnCasual');
+      if (mode === 'formal') {
+        btnFormal.className = 'px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all bg-white dark:bg-slate-900 text-sky-600 dark:text-sky-400 shadow-sm';
+        btnCasual.className = 'px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      } else {
+        btnCasual.className = 'px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all bg-white dark:bg-slate-900 text-orange-500 dark:text-orange-400 shadow-sm';
+        btnFormal.className = 'px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      }
+
+      // 更新頂部導覽模式標籤
+      document.getElementById('navModeLabel').textContent = data.navLabel;
+      document.getElementById('navModeIcon').className = data.navIcon;
+
+      // 更新 Hero 文案與卡片
+      document.getElementById('heroBadgeText').textContent = data.badge;
+      document.getElementById('heroSubtitle').innerHTML = data.subtitle;
+      document.getElementById('cardRole').textContent = data.role;
+      document.getElementById('stat3Value').textContent = data.stat3Value;
+      document.getElementById('stat3Label').textContent = data.stat3Label;
+
+      const tagsEl = document.getElementById('heroTags');
+      tagsEl.innerHTML = data.heroTags.map(tag => `
+        <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-accent-soft/70 text-accent border border-accent/15 theme-transition">${tag}</span>
+      `).join('');
+
+      // 更新自我介紹區塊並觸發淡入動畫
+      document.getElementById('aboutEyebrow').textContent = data.eyebrow;
+      document.getElementById('aboutTitle').textContent = data.title;
+      const scriptEl = document.getElementById('scriptContainer');
+      scriptEl.classList.remove('animate-fade-slide');
+      void scriptEl.offsetWidth; // 強制 reflow 以重新播放動畫
+      scriptEl.innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+      scriptEl.classList.add('animate-fade-slide');
+
+      // 輕鬆模式亮點標籤列
+      const highlightBar = document.getElementById('casualHighlightBar');
+      const lifestyleBadge = document.getElementById('lifestyleBadge');
+      const lifestyleCards = document.querySelectorAll('.lifestyle-card');
+
+      if (mode === 'casual') {
+        highlightBar.classList.remove('hidden');
+        lifestyleBadge.innerHTML = '<i class="fa-solid fa-fire text-orange-500"></i> 輕鬆模式已開啟！這就是我的日常能量來源';
+        lifestyleCards.forEach(c => c.classList.add('ring-2', 'ring-orange-400/30'));
+      } else {
+        highlightBar.classList.add('hidden');
+        lifestyleBadge.innerHTML = '<i class="fa-solid fa-sparkles text-accent"></i> 切換到「輕鬆模式」解鎖更活潑的配色';
+        lifestyleCards.forEach(c => c.classList.remove('ring-2', 'ring-orange-400/30'));
+      }
+    }
+
+    function toggleMode() {
+      setMode(currentMode === 'formal' ? 'casual' : 'formal');
+    }
+
+    // 手機版導覽選單
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mobileNav');
+      const button = document.getElementById('mobileMenuBtn');
+      const icon = document.getElementById('mobileMenuIcon');
+      const isOpen = !nav.classList.contains('hidden');
+
+      nav.classList.toggle('hidden', isOpen);
+      button.setAttribute('aria-expanded', String(!isOpen));
+      button.setAttribute('aria-label', isOpen ? '開啟導覽選單' : '關閉導覽選單');
+      icon.className = isOpen ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+    }
+
+    function closeMobileMenu() {
+      const nav = document.getElementById('mobileNav');
+      const button = document.getElementById('mobileMenuBtn');
+      const icon = document.getElementById('mobileMenuIcon');
+      nav.classList.add('hidden');
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', '開啟導覽選單');
+      icon.className = 'fa-solid fa-bars text-base';
+    }
+
+    // 深淺色模式切換
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      icon.className = isDark ? 'fa-solid fa-sun text-base' : 'fa-solid fa-moon text-base';
+      try {
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    // 一鍵複製講稿（使用 execCommand 確保 iFrame 環境相容）
+    function copyScript() {
+      const text = contentData[currentMode].copyText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(currentMode === 'formal' ? '已複製「正式模式」自我介紹講稿！' : '已複製「輕鬆模式」自我介紹講稿！');
+      } catch (err) {
+        showToast('複製失敗，請手動選取文字複製');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Toast 提示
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2400);
+    }
+
+    // 渲染分類篩選按鈕
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      bar.innerHTML = categories.map(cat => {
+        const active = cat === currentFilter;
+        return `
+          <button onclick="setFilter('${cat}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${
+            active
+              ? 'bg-accent text-white border-accent shadow-md shadow-accent/20'
+              : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-accent/50'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      renderFilters();
+      renderProjects();
+    }
+
+    // 渲染專案卡片
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const filtered = currentFilter === '全部' ? projects : projects.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(p => `
+        <article tabindex="0" role="button" aria-label="查看 ${p.title} 專案詳情" onclick="openModal('${p.id}')" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openModal('${p.id}'); }" class="group cursor-pointer rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-xl hover:border-accent/50 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-accent/60 theme-transition flex flex-col animate-fade-slide">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${p.color} text-white flex items-center justify-center text-lg shadow-md shrink-0 group-hover:scale-105 transition-transform">
+              <i class="${p.icon}"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-accent-soft/80 text-accent">${p.category}</span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold leading-snug mb-2 group-hover:text-accent transition-colors">${p.title}</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1 mb-4">${p.summary}</p>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex flex-wrap gap-1.5">
+              ${p.tech.slice(0, 2).map(t => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t}</span>`).join('')}
+            </div>
+            <span class="text-xs font-bold text-accent flex items-center gap-1 shrink-0">
+              詳情 <i class="fa-solid fa-arrow-right group-hover:translate-x-0.5 transition-transform"></i>
+            </span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 彈窗控制
+    function openModal(id) {
+      const p = projects.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('modalCategory').textContent = p.category;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalDesc').textContent = p.summary;
+      document.getElementById('modalHighlights').innerHTML = p.highlights.map(h => `
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-circle-check text-accent mt-1 text-xs shrink-0"></i>
+          <span>${h}</span>
+        </li>
+      `).join('');
+      document.getElementById('modalTech').innerHTML = p.tech.map(t => `
+        <span class="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">${t}</span>
+      `).join('');
+
+      const links = [];
+      if (p.github) {
+        links.push(`<a href="${p.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-85 transition-opacity"><i class="fa-brands fa-github"></i>查看 GitHub</a>`);
+      }
+      if (p.demo) {
+        links.push(`<a href="${p.demo}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-white text-sm font-semibold hover:opacity-85 transition-opacity"><i class="fa-solid fa-arrow-up-right-from-square"></i>開啟線上 Demo</a>`);
+      }
+      document.getElementById('modalLinks').innerHTML = links.length
+        ? links.join('')
+        : '<span class="text-xs text-slate-500 dark:text-slate-400">GitHub 與 Demo 連結尚未設定，可在 projects 資料中填入網址。</span>';
+
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'projectModal') closeModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      // 讀取深淺色偏好
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').className = 'fa-solid fa-sun text-base';
+        }
+      } catch (e) {}
+
+      setMode('formal');
+      renderFilters();
+      renderProjects();
+    });
+  </script>
+</body>
+</html>
